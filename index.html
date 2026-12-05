@@ -1,562 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Q Extension — Chrome Extensions by NYAN</title>
-  <link rel="icon" type="image/png" href="icons/qextension.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #fafaf8;
-      --surface: #ffffff;
-      --surface-hover: #fefefe;
-      --border: #e8e6e1;
-      --border-light: #f0eee9;
-      --text: #18181b;
-      --text-secondary: #71717a;
-      --text-tertiary: #a1a1aa;
-      --accent: #1d4e36;
-      --accent-soft: #e6f2ec;
-      --accent-mid: #2d7a52;
-      --warm-orange: #c2700a;
-      --warm-orange-bg: #fef7ed;
-      --serif: 'Instrument Serif', Georgia, serif;
-      --mono: 'Geist Mono', 'SF Mono', monospace;
-      --sans: 'Outfit', system-ui, sans-serif;
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
-      --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
-      --shadow-lg: 0 12px 40px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
-      --radius: 14px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* ── Grain overlay ── */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    /* ── Layout ── */
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 0 40px;
-    }
-
-    /* ── Header ── */
-    header {
-      padding: 40px 0 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .brand-mark img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-text {
-      font-family: var(--mono);
-      font-size: 0.9em;
-      font-weight: 500;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .header-nav {
-      display: flex;
-      gap: 24px;
-    }
-
-    .header-nav a {
-      font-size: 0.82em;
-      font-weight: 400;
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .header-nav a:hover { color: var(--text); }
-
-    /* ── Hero ── */
-    .hero {
-      padding: 80px 0 56px;
-    }
-
-    .hero-eyebrow {
-      font-family: var(--mono);
-      font-size: 0.72em;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .hero-eyebrow::before {
-      content: '';
-      width: 24px;
-      height: 1.5px;
-      background: var(--accent);
-      border-radius: 1px;
-    }
-
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(2.2em, 5.5vw, 3.6em);
-      font-weight: 400;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      max-width: 580px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .hero-desc {
-      font-size: 1.05em;
-      color: var(--text-secondary);
-      font-weight: 300;
-      max-width: 460px;
-      line-height: 1.7;
-    }
-
-    /* ── Extension count pill ── */
-    .ext-count {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 28px;
-      padding: 6px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      font-family: var(--mono);
-      font-size: 0.72em;
-      color: var(--text-secondary);
-    }
-
-    .ext-count .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-mid);
-    }
-
-    /* ── Cards grid ── */
-    .extensions {
-      padding-bottom: 80px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
-      position: relative;
-    }
-
-    .card:hover {
-      box-shadow: var(--shadow-lg);
-      transform: translateY(-3px);
-      border-color: var(--border-light);
-    }
-
-    /* Icon from actual extension images */
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border-light);
-      flex-shrink: 0;
-    }
-
-    .card-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .card-title {
-      font-size: 0.95em;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--text);
-    }
-
-    .badge {
-      font-family: var(--mono);
-      font-size: 0.65em;
-      padding: 3px 10px;
-      border-radius: 100px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-
-    .badge-live {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .badge-review {
-      background: var(--warm-orange-bg);
-      color: var(--warm-orange);
-    }
-
-    .card-desc {
-      font-size: 0.88em;
-      color: var(--text-secondary);
-      line-height: 1.65;
-      font-weight: 300;
-      flex: 1;
-    }
-
-    .card-features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 12px 0;
-      border-top: 1px solid var(--border-light);
-    }
-
-    .card-features li {
-      font-size: 0.8em;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      line-height: 1.55;
-    }
-
-    .card-features li::before {
-      content: '→';
-      color: var(--accent);
-      font-family: var(--mono);
-      flex-shrink: 0;
-      font-size: 0.85em;
-      margin-top: 1px;
-    }
-
-    .card-footer {
-      padding-top: 2px;
-    }
-
-    .cws-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8em;
-      font-weight: 500;
-      color: #fff;
-      background: var(--accent);
-      text-decoration: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      transition: background 0.2s, transform 0.1s;
-      border: none;
-    }
-
-    .cws-link:hover {
-      background: var(--accent-mid);
-    }
-
-    .cws-link:active {
-      transform: scale(0.98);
-    }
-
-    .cws-link svg {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-      opacity: 0.8;
-    }
-
-    .cws-link-disabled {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8em;
-      font-weight: 400;
-      color: var(--text-tertiary);
-      padding: 9px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: default;
-      background: transparent;
-    }
-
-    .cws-link-disabled svg {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-      opacity: 0.5;
-    }
-
-    /* ── Divider ── */
-    hr.divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
-    }
-
-    /* ── Footer ── */
-    footer {
-      padding: 28px 0 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-left {
-      font-family: var(--mono);
-      font-size: 0.75em;
-      color: var(--text-tertiary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .footer-left .sep {
-      color: var(--border);
-    }
-
-    .footer-right {
-      display: flex;
-      gap: 20px;
-    }
-
-    .footer-right a {
-      font-size: 0.8em;
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-right a:hover { color: var(--text); }
-
-    /* ── Animations ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    header { animation: fadeUp 0.45s ease both; }
-    .hero { animation: fadeUp 0.5s 0.05s ease both; }
-    .card:nth-child(1) { animation: fadeUp 0.5s 0.12s ease both; }
-    .card:nth-child(2) { animation: fadeUp 0.5s 0.2s ease both; }
-    .card:nth-child(3) { animation: fadeUp 0.5s 0.28s ease both; }
-    footer { animation: fadeUp 0.4s 0.35s ease both; }
-
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .container { padding: 0 20px; }
-      .hero { padding-top: 48px; padding-bottom: 40px; }
-      .extensions { grid-template-columns: 1fr; }
-      footer { flex-direction: column; align-items: flex-start; }
-      header { flex-wrap: wrap; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYAN · Apps, extensions and tools</title>
+<meta name="description" content="Small apps and browser extensions by NYAN: SnapShot, Save As JPG/PNG, Tab Volume and more. Free, offline, no sign-in.">
+<link rel="icon" type="image/png" href="icons/qextension.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter+Tight:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <div class="container">
-
-    <header>
-      <div class="brand">
-        <div class="brand-mark"><img src="icons/qextension.png" alt="Q Extension"></div>
-        <span class="brand-text">Q.extension</span>
-      </div>
-      <nav class="header-nav">
-        <a href="privacy">Privacy</a>
-      </nav>
-    </header>
-
-    <section class="hero">
-      <div class="hero-eyebrow">Chrome Extensions</div>
-      <h1>Browser tools that stay <em>out of your way</em></h1>
-      <p class="hero-desc">
-        A small collection of focused Chrome extensions — each built to solve
-        one thing well, with no bloat, no tracking, and no sign-in required.
-      </p>
-      <div class="ext-count">
-        <span class="dot"></span>
-        3 extensions
-      </div>
-    </section>
-
-    <section class="extensions">
-
-      <!-- SnapShot -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-header-left">
-            <div class="card-icon">
-              <img src="icons/snapshot.png" alt="SnapShot icon" loading="lazy">
-            </div>
-            <div class="card-title">SnapShot</div>
-          </div>
-          <span class="badge badge-live">Live</span>
-        </div>
-        <p class="card-desc">
-          Capture anything on the web — visible area, selected region, or the full page.
-          Annotate, blur, and save right after capture.
-        </p>
-        <ul class="card-features">
-          <li>Three capture modes including full page</li>
-          <li>Built-in annotation and blur tools</li>
-          <li>Screenshot history with re-edit</li>
-        </ul>
-        <div class="card-footer">
-          <a class="cws-link" href="https://chromewebstore.google.com/detail/snapshot/genafeokeecllomennekdnppfmodfjhh?hl=en-US&utm_source=ext_sidebar" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Add to Chrome
-          </a>
-        </div>
-      </div>
-
-      <!-- Save As JPG/PNG -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-header-left">
-            <div class="card-icon">
-              <img src="icons/saveasjpgpng.png" alt="Save As JPG/PNG icon" loading="lazy">
-            </div>
-            <div class="card-title">Save As JPG/PNG</div>
-          </div>
-          <span class="badge badge-live">Live</span>
-        </div>
-        <p class="card-desc">
-          Right-click any image on the web and save it in your preferred format.
-          Converts WebP and other formats instantly, client-side.
-        </p>
-        <ul class="card-features">
-          <li>Right-click any image to convert</li>
-          <li>JPG and PNG output with quality control</li>
-          <li>No upload — works entirely in your browser</li>
-        </ul>
-        <div class="card-footer">
-          <a class="cws-link" href="https://chromewebstore.google.com/detail/save-as-jpgpng/bklacifbkikmemlbcmpnkkmipoifjpko?hl=en-GB&authuser=0" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Add to Chrome
-          </a>
-        </div>
-      </div>
-
-      <!-- Tab Volume -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-header-left">
-            <div class="card-icon">
-              <img src="icons/tabvolume.png" alt="Tab Volume icon" loading="lazy">
-            </div>
-            <div class="card-title">Tab Volume</div>
-          </div>
-          <span class="badge badge-live">Live</span>
-        </div>
-        <p class="card-desc">
-          Control audio volume independently for every tab playing sound —
-          boost quiet tabs, silence distracting ones.
-        </p>
-        <ul class="card-features">
-          <li>Per-tab volume from 0% to 150%</li>
-          <li>Mute individual tabs or all at once</li>
-          <li>Spotify and DRM audio support</li>
-        </ul>
-        <div class="card-footer">
-          <a class="cws-link" href="https://chromewebstore.google.com/detail/tab-volume/flegnbbaknaknoghhcaoijfmkofabphg?authuser=0&hl=en-GB" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            Add to Chrome
-          </a>
-        </div>
-      </div>
-
-    </section>
-
-    <hr class="divider">
-
-    <footer>
-      <div class="footer-left">
-        Q.extension
-        <span class="sep">·</span>
-        Built by NYAN
-      </div>
-      <div class="footer-right">
-        <a href="privacy">Privacy Policy</a>
-      </div>
-    </footer>
-
-  </div>
-
+<header class="wrap"><nav class="nav"><a class="logo" href="./">NYAN</a><div class="links"><a href="./#works">Works</a><a href="work-tools.html">Work tools</a><a href="./#about">About</a><a href="./#contact">Contact</a></div></nav>
+<h1 class="giant">NYAN<br>MAKES</h1>
+<div class="intro"><p>Small apps and browser extensions I build for myself, for friends and for work. Free, offline, no sign-in.</p>
+<div class="stats"><div><b>6</b>side projects</div><div><b>2</b>tools in use at work</div></div></div></header>
+<main>
+<section class="band" id="works"><div class="wrap"><div class="sechead"><h2 class="sec">Works</h2><span>Tap a row to open the project</span></div><div class="rows"><a class="row" href="works/snapshot.html"><span class="name">SnapShot</span><span class="kind">Chrome extension</span><span class="line">Take a screenshot, draw on it, save it. Runs on your machine only.</span><span class="thumb"><img src="icons/snapshot.png" alt="" loading="lazy"></span></a><a class="row" href="works/save-as-jpg-png.html"><span class="name">Save As JPG/PNG</span><span class="kind">Chrome extension</span><span class="line">Right-click any image and save it as JPG or PNG, or grab a whole page of images.</span><span class="thumb"><img src="icons/saveasjpgpng.png" alt="" loading="lazy"></span></a><a class="row" href="works/tab-volume.html"><span class="name">Tab Volume</span><span class="kind">Chrome extension</span><span class="line">A volume slider for each tab.</span><span class="thumb"><img src="icons/tabvolume.png" alt="" loading="lazy"></span></a><a class="row" href="works/simple-pos.html"><span class="name">Simple POS</span><span class="kind">Android app</span><span class="line">Offline till with a Bluetooth receipt printer and a web sales report.</span><span class="thumb">[ screenshot ]</span></a><a class="row" href="works/clipsync.html"><span class="name">ClipSync</span><span class="kind">Android + Windows</span><span class="line">Copy on your phone, paste on your PC, with history for each device.</span><span class="thumb">[ screenshot ]</span></a><a class="row" href="works/merit-accumulator.html"><span class="name">Merit Accumulator</span><span class="kind">Android app</span><span class="line">A tap-for-merit wooden fish and a spinning prayer wheel, just for fun.</span><span class="thumb">[ screenshot ]</span></a></div></div></section>
+<section class="dark" id="tools"><div class="wrap" style="padding-block:48px">
+<div class="sechead" style="padding-top:0"><h2 class="sec">Work tools</h2><span class="pill">All screenshots use SAMPLE data</span></div>
+<p class="soft" style="margin:4px 0 28px;font-size:18px;max-width:640px">Desktop tools I built for the company's routine jobs. Both still run every week. Everything stays on the office PC.</p>
+<div class="tools">
+<div class="tool"><div class="shot" style="background:#edece8" role="img" aria-label="Commission tool screen with sample data">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;border-bottom:1px solid #d9d7d1;flex-wrap:wrap"><b style="font-size:13px">Commission</b><span style="border:1px solid #d9d7d1;border-radius:6px;padding:2px 8px">Week 1 – 7 Jan (sample)</span><span style="background:#fbf0d8;color:#985f00;border-radius:10px;padding:1px 8px">In progress</span></div>
+<div style="display:flex;gap:12px;padding:12px">
+<div class="side" style="flex:0 0 130px;background:#fff;border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px"><div style="color:#24724a">✓ Choose week</div><div style="color:#24724a">✓ Add files</div><div style="background:#e4eaf5;border-radius:4px;padding:4px 6px;color:#1f3b70;font-weight:600">3 Fix items</div><div style="color:#636a78">4 Write on invoices</div><div style="color:#636a78">5 Record in Excel</div><div style="color:#636a78">6 Finish</div></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:15px;font-weight:600">Fix items the tool couldn't decide</div>
+<div style="height:5px;background:#d9d7d1;border-radius:3px"><div style="width:64%;height:5px;background:#24724a;border-radius:3px"></div></div>
+<div style="background:#fff;border-radius:6px;overflow:hidden">
+<div style="padding:6px 10px;border-bottom:1px solid #ecebe6;display:flex;justify-content:space-between;gap:8px"><b>INV-SAMPLE-001 · Demo Customer A · RM 1,234.00</b><span style="background:#fbf0d8;color:#985f00;border-radius:8px;padding:0 6px;white-space:nowrap">1 to fix</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) 30px 50px minmax(0,1.6fr) 86px;gap:6px;padding:6px 10px;align-items:center">
+<span>Test item X-01</span><span style="text-align:right">6</span><span style="text-align:right">14.10</span><span style="color:#985f00">margin below 0: check cost</span><span style="display:flex;gap:3px"><span style="border:1px solid #d9d7d1;padding:0 4px">2%</span><span style="border:1px solid #d9d7d1;padding:0 4px">1%</span><span style="border:1px solid #d9d7d1;padding:0 4px">0%</span></span>
+<span>Test item X-02</span><span style="text-align:right">24</span><span style="text-align:right">38.40</span><span style="color:#636a78">no line discount → 2%</span><span style="color:#1f3b70;font-weight:600">2%</span>
+</div></div>
+<div style="background:#fff;border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px"><b>INV-SAMPLE-002 · Demo Customer B · RM 567.80</b><span style="background:#e2f1e7;color:#24724a;border-radius:8px;padding:0 6px">Fixed</span></div>
+<div style="background:#fff;border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px"><b>INV-SAMPLE-003 · Demo Customer C · RM 89.00</b><span style="background:#e2f1e7;color:#24724a;border-radius:8px;padding:0 6px">Fixed</span></div>
+</div></div>
+<div class="stamp">SAMPLE</div></div><h3>Commission tool</h3><p class="soft">Reads the weekly exports from the accounting system and gives every invoice line a commission rate (2, 1, 0.5 or 0%) with its reason. When it can't decide, it says "Needs check" instead of guessing.</p></div>
+<div class="tool"><div class="shot" style="background:#f4f3ef" role="img" aria-label="Stock and margin tool screen with sample data">
+<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #dedcd5;flex-wrap:wrap"><span style="width:14px;height:14px;background:#0e6b63;border-radius:3px"></span><b style="font-size:13px">Demo Shop / Margin</b><span style="margin-left:auto;color:#636a78">Report of 1 Jan (sample) · target 20%</span></div>
+<div class="grid4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px">
+<div style="background:#fff;border-radius:10px;padding:10px;border:1px solid #dedcd5"><div style="color:#24724a">✓ Inputs</div><div style="margin-top:6px;color:#636a78">Sales info · Media info · Unit cost</div></div>
+<div style="background:#fff;border-radius:10px;padding:10px;border:1px solid #dedcd5"><div style="color:#24724a">✓ Report</div><div style="font-size:22px;font-weight:600;margin-top:4px">120</div><div style="color:#636a78">variations checked</div></div>
+<div style="background:#fff;border-radius:10px;padding:10px;border:2px solid #0e6b63"><div style="color:#0e6b63;font-weight:600">3 Decide prices</div><div style="font-size:22px;font-weight:600;margin-top:4px">8 of 15</div><div style="height:5px;background:#e6e4dd;border-radius:3px;margin-top:4px"><div style="width:53%;height:5px;background:#0e6b63;border-radius:3px"></div></div><div style="margin-top:8px;background:#0e6b63;color:#fff;border-radius:6px;padding:4px 8px;display:inline-block">Review prices</div></div>
+<div style="background:#ecebe6;border-radius:10px;padding:10px;border:1px dashed #c9c6bd;color:#636a78">4 Upload file</div>
+</div>
+<div style="margin:0 12px 12px;background:#fff;border-radius:10px;border:1px solid #dedcd5;padding:10px">
+<div style="font-weight:600;font-size:13px">15 of 120 variations with a problem</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px">
+<div style="background:#f4f3ef;border-radius:8px;padding:8px"><div style="font-size:18px;font-weight:600;color:#b0372b">3</div>Negative now</div>
+<div style="background:#f4f3ef;border-radius:8px;padding:8px"><div style="font-size:18px;font-weight:600;color:#985f00">4</div>Negative in worst case</div>
+<div style="background:#f4f3ef;border-radius:8px;padding:8px"><div style="font-size:18px;font-weight:600;color:#985f00">8</div>Below target</div>
+</div></div>
+<div class="stamp">SAMPLE</div></div><h3>Online shop stock + margin tool</h3><p class="soft">Turns a month of Shopee, TikTok and Lazada exports into exact stock in/out documents for the accounting system, and shows every listing's margin after platform fees.</p></div>
+</div>
+<div class="also"><b>Also: a bulk order site for a drinks shop</b><p class="soft">Customers build a big order, see the estimated total and send it by WhatsApp. <a href="work-tools.html#bulk-order" style="font-weight:600;color:var(--lime)">See it with test data →</a></p></div>
+</div></section>
+<section class="wrap two" id="about"><h2 class="sec">About</h2><p>[A few lines about you: what you do day to day, why you build these, what you're into.]</p></section>
+</main>
+<footer class="foot" id="contact"><div class="wrap"><div class="big">SAY HI</div><div class="links"><a href="mailto:[your email]">[your email]</a><a href="https://github.com/quxess">GitHub</a><a href="privacy">Privacy policy</a></div></div></footer>
 </body>
 </html>

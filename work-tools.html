@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work tools · NYAN</title>
+<meta name="description" content="Desktop tools NYAN built for work: a commission calculator and an online shop stock and margin tool. Shown with sample data.">
+<link rel="icon" type="image/png" href="icons/qextension.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Inter+Tight:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dark"><header class="wrap"><nav class="nav"><a class="logo" href="./">NYAN</a><div class="links"><a href="./#works">Works</a><a href="work-tools.html">Work tools</a><a href="./#about">About</a><a href="./#contact">Contact</a></div></nav>
+<h1 class="giant md">WORK TOOLS</h1>
+<div class="intro" style="border-bottom:2px solid var(--lime)"><p class="soft" style="font-weight:400">Tools I built for the company's weekly jobs. Both still run every week, and everything stays on the office PC.</p><span class="pill">Every screen here uses SAMPLE data, not real figures</span></div></header>
+<main><div class="wrap tools" style="padding-block:44px">
+<div class="tool"><div class="shot" style="background:#edece8" role="img" aria-label="Commission tool screen with sample data">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;border-bottom:1px solid #d9d7d1;flex-wrap:wrap"><b style="font-size:13px">Commission</b><span style="border:1px solid #d9d7d1;border-radius:6px;padding:2px 8px">Week 1 – 7 Jan (sample)</span><span style="background:#fbf0d8;color:#985f00;border-radius:10px;padding:1px 8px">In progress</span></div>
+<div style="display:flex;gap:12px;padding:12px">
+<div class="side" style="flex:0 0 130px;background:#fff;border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px"><div style="color:#24724a">✓ Choose week</div><div style="color:#24724a">✓ Add files</div><div style="background:#e4eaf5;border-radius:4px;padding:4px 6px;color:#1f3b70;font-weight:600">3 Fix items</div><div style="color:#636a78">4 Write on invoices</div><div style="color:#636a78">5 Record in Excel</div><div style="color:#636a78">6 Finish</div></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:15px;font-weight:600">Fix items the tool couldn't decide</div>
+<div style="height:5px;background:#d9d7d1;border-radius:3px"><div style="width:64%;height:5px;background:#24724a;border-radius:3px"></div></div>
+<div style="background:#fff;border-radius:6px;overflow:hidden">
+<div style="padding:6px 10px;border-bottom:1px solid #ecebe6;display:flex;justify-content:space-between;gap:8px"><b>INV-SAMPLE-001 · Demo Customer A · RM 1,234.00</b><span style="background:#fbf0d8;color:#985f00;border-radius:8px;padding:0 6px;white-space:nowrap">1 to fix</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) 30px 50px minmax(0,1.6fr) 86px;gap:6px;padding:6px 10px;align-items:center">
+<span>Test item X-01</span><span style="text-align:right">6</span><span style="text-align:right">14.10</span><span style="color:#985f00">margin below 0: check cost</span><span style="display:flex;gap:3px"><span style="border:1px solid #d9d7d1;padding:0 4px">2%</span><span style="border:1px solid #d9d7d1;padding:0 4px">1%</span><span style="border:1px solid #d9d7d1;padding:0 4px">0%</span></span>
+<span>Test item X-02</span><span style="text-align:right">24</span><span style="text-align:right">38.40</span><span style="color:#636a78">no line discount → 2%</span><span style="color:#1f3b70;font-weight:600">2%</span>
+</div></div>
+<div style="background:#fff;border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px"><b>INV-SAMPLE-002 · Demo Customer B · RM 567.80</b><span style="background:#e2f1e7;color:#24724a;border-radius:8px;padding:0 6px">Fixed</span></div>
+<div style="background:#fff;border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px"><b>INV-SAMPLE-003 · Demo Customer C · RM 89.00</b><span style="background:#e2f1e7;color:#24724a;border-radius:8px;padding:0 6px">Fixed</span></div>
+</div></div>
+<div class="stamp">SAMPLE</div></div><h3>Commission tool</h3><p class="soft">Reads the weekly exports from the accounting system and gives every invoice line a commission rate (2, 1, 0.5 or 0%) with its reason. When it can't decide, it says "Needs check" instead of guessing. Then it walks through the real weekly job in six steps: fix items, write totals on the paper invoices, paste a row into each agent's Excel ledger and save the report. It replaced pen marks and a calculator.</p><div class="tags"><span>Python</span><span>pywebview</span><span>Windows</span><span>In use weekly</span></div></div>
+<div class="tool"><div class="shot" style="background:#f4f3ef" role="img" aria-label="Stock and margin tool screen with sample data">
+<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #dedcd5;flex-wrap:wrap"><span style="width:14px;height:14px;background:#0e6b63;border-radius:3px"></span><b style="font-size:13px">Demo Shop / Margin</b><span style="margin-left:auto;color:#636a78">Report of 1 Jan (sample) · target 20%</span></div>
+<div class="grid4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px">
+<div style="background:#fff;border-radius:10px;padding:10px;border:1px solid #dedcd5"><div style="color:#24724a">✓ Inputs</div><div style="margin-top:6px;color:#636a78">Sales info · Media info · Unit cost</div></div>
+<div style="background:#fff;border-radius:10px;padding:10px;border:1px solid #dedcd5"><div style="color:#24724a">✓ Report</div><div style="font-size:22px;font-weight:600;margin-top:4px">120</div><div style="color:#636a78">variations checked</div></div>
+<div style="background:#fff;border-radius:10px;padding:10px;border:2px solid #0e6b63"><div style="color:#0e6b63;font-weight:600">3 Decide prices</div><div style="font-size:22px;font-weight:600;margin-top:4px">8 of 15</div><div style="height:5px;background:#e6e4dd;border-radius:3px;margin-top:4px"><div style="width:53%;height:5px;background:#0e6b63;border-radius:3px"></div></div><div style="margin-top:8px;background:#0e6b63;color:#fff;border-radius:6px;padding:4px 8px;display:inline-block">Review prices</div></div>
+<div style="background:#ecebe6;border-radius:10px;padding:10px;border:1px dashed #c9c6bd;color:#636a78">4 Upload file</div>
+</div>
+<div style="margin:0 12px 12px;background:#fff;border-radius:10px;border:1px solid #dedcd5;padding:10px">
+<div style="font-weight:600;font-size:13px">15 of 120 variations with a problem</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px">
+<div style="background:#f4f3ef;border-radius:8px;padding:8px"><div style="font-size:18px;font-weight:600;color:#b0372b">3</div>Negative now</div>
+<div style="background:#f4f3ef;border-radius:8px;padding:8px"><div style="font-size:18px;font-weight:600;color:#985f00">4</div>Negative in worst case</div>
+<div style="background:#f4f3ef;border-radius:8px;padding:8px"><div style="font-size:18px;font-weight:600;color:#985f00">8</div>Below target</div>
+</div></div>
+<div class="stamp">SAMPLE</div></div><h3>Online shop stock + margin tool</h3><p class="soft">Turns a month of Shopee, TikTok and Lazada exports into exact stock in/out documents for the accounting system, and shows every listing's margin after platform fees. It replaced thousands of rows of copy-paste each month, and writes the price upload file once new prices are decided.</p><div class="tags"><span>Python</span><span>One EXE</span><span>Windows</span><span>In use monthly</span></div></div>
+</div>
+<section style="background:var(--lime);color:var(--ink)" id="bulk-order"><div class="wrap" style="padding-block:48px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:14px">
+<h2 class="sec" style="font-size:clamp(44px,6vw,64px);line-height:.95">Bulk order site for a drinks shop</h2>
+<p style="margin:0">A one-page site for a drinks outlet. Customers ordering 10 or more cups pick each drink, size, sugar, ice and toppings, choose a pickup time and see the estimated total with the free-cup promo. One button opens WhatsApp with the whole order written out, so staff just confirm the price and send the payment QR.</p>
+<div class="tags"><span>React</span><span>Vite</span><span>Static files, no database</span></div>
+</div>
+<div class="phone" role="img" aria-label="Bulk order page with test data">
+<div style="font-weight:600;font-size:16px">Bulk order</div>
+<div style="border:1.5px solid #ddd;border-radius:10px;padding:10px"><b>Test Drink A</b> · Large<br><span style="color:#555">50% sugar · less ice · pearls</span><div style="display:flex;justify-content:space-between;margin-top:6px"><span>× 12 cups</span><b>RM 00.00</b></div></div>
+<div style="border:1.5px solid #ddd;border-radius:10px;padding:10px"><b>Test Drink B</b> · Medium<br><span style="color:#555">normal sugar · no ice</span><div style="display:flex;justify-content:space-between;margin-top:6px"><span>× 8 cups</span><b>RM 00.00</b></div></div>
+<div style="border:1.5px dashed #bbb;border-radius:10px;padding:10px;text-align:center;color:#555">+ Add a drink</div>
+<div style="border-radius:10px;padding:10px;background:#f3f3f3">Pickup: Sat, 10:30 AM (test)</div>
+<div style="margin-top:auto;display:flex;justify-content:space-between;font-size:15px"><span>Estimated total</span><b>RM 000.00</b></div>
+<div style="background:#1a7f46;color:#fff;border-radius:10px;padding:12px;text-align:center;font-weight:600">Send order on WhatsApp</div>
+<div class="stamp">TEST DATA</div>
+</div></div></section>
+</main></div>
+<footer class="foot" id="contact"><div class="wrap"><div class="big">SAY HI</div><div class="links"><a href="mailto:[your email]">[your email]</a><a href="https://github.com/quxess">GitHub</a><a href="privacy">Privacy policy</a></div></div></footer>
+</body>
+</html>
